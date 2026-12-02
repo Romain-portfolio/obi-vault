@@ -1,4 +1,4 @@
-const NONCE_LENGTH = 12;
+export const NONCE_LENGTH = 12;
 
 export function generateNonce() {
     return crypto.getRandomValues(new Uint8Array(NONCE_LENGTH));

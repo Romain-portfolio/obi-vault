@@ -7,11 +7,16 @@ export type Argon2Settings = {
 };
 
 const KEY_LENGTH = 32;
-const SALT_LENGTH = 16;
+export const SALT_LENGTH = 16;
 export const DEFAULT_ARGON2_SETTINGS: Argon2Settings = {
     parallelism: 1,
     iterations: 3,
     memorySize: 65536, // en kibioctets soit 64 Mio
+};
+export const ARGON2_MAX_VALUES = {
+    parallelism: 100,
+    iterations: 100,
+    memorySize: 524288,
 };
 
 export function generateSalt() {

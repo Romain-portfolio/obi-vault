@@ -14,6 +14,8 @@ import ErrorPanel from './features/errors/ErrorPanel/ErrorPanel';
 import { reportError } from './features/errors/errorStore';
 import { useClipboardStore } from './store/clipboardStore';
 
+import { fileTest } from './features/vault/vaultFile';
+
 type PageName = 'create' | 'unlock' | 'password' | 'checkingVault' | 'checkFailed';
 
 function App() {
@@ -148,6 +150,13 @@ function App() {
                     }}
                 >
                     Erreur
+                </AppButton>
+                <AppButton
+                    onClick={() => {
+                        fileTest().catch(console.error);
+                    }}
+                >
+                    filetest
                 </AppButton>
             </div>
             <WireframeBackground variant={backgroundColor} />
