@@ -1,8 +1,9 @@
+import { clear, writeSecret } from '@tauri-apps/plugin-clipboard-manager';
 import { create } from 'zustand';
-import { writeSecret, clear } from '@tauri-apps/plugin-clipboard-manager';
+
+import { reportError } from '../features/errors/errorStore';
 import { getPassword } from '../features/passwords/api';
 import { useSettingsStore } from './settingsStore';
-import { reportError } from '../features/errors/errorStore';
 
 /*
  * TODO (dépendance à corriger) : ce store global importe `getPassword`

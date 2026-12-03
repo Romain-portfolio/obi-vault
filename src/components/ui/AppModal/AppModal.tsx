@@ -1,4 +1,5 @@
-import { useRef, useEffect, type ReactNode } from 'react';
+import { type ReactNode, useEffect, useRef } from 'react';
+
 import clsx from 'clsx';
 
 import IconButton from '../Buttons/IconButton/IconButton';

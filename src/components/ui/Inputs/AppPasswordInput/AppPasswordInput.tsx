@@ -1,8 +1,9 @@
 import { useState } from 'react';
+
 import clsx from 'clsx';
 
-import { type AppInputProps } from '../AppInput/AppInput';
 import IconButton from '../../Buttons/IconButton/IconButton';
+import { type AppInputProps } from '../AppInput/AppInput';
 
 import styles from './AppPasswordInput.module.css';
 

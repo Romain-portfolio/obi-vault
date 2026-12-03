@@ -1,12 +1,13 @@
-import { useState, type AnimationEvent } from 'react';
+import { type AnimationEvent, useState } from 'react';
 
-import CreateVaultForm from '../CreateVaultForm/CreateVaultForm';
-import { type VaultPageStatus } from '../types';
-import { createVault } from '../api';
+import clsx from 'clsx';
+
 import { reportError } from '../../errors/errorStore';
+import CreateVaultForm from '../CreateVaultForm/CreateVaultForm';
+import { createVault } from '../api';
+import { type VaultPageStatus } from '../types';
 
 import styles from './CreateVaultPage.module.css';
-import clsx from 'clsx';
 
 export type CreateVaultPageProps = { onCreate: () => void };
 

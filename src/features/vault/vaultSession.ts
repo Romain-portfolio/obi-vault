@@ -1,19 +1,19 @@
+import { AppError } from '../errors/errors';
+import { base64ToBytes } from './crypto/encoding';
 import {
-    decryptVault,
-    vaultFileToText,
-    textToVaultFile,
-    encryptVault,
-    type VaultContent,
-} from './vaultFile';
-import { writeVault, readVault, vaultFileExists } from './vaultStorage';
-import {
+    type Argon2Settings,
+    DEFAULT_ARGON2_SETTINGS,
     deriveKey,
     generateSalt,
-    DEFAULT_ARGON2_SETTINGS,
-    type Argon2Settings,
 } from './crypto/kdf';
-import { base64ToBytes } from './crypto/encoding';
-import { AppError } from '../errors/errors';
+import {
+    type VaultContent,
+    decryptVault,
+    encryptVault,
+    textToVaultFile,
+    vaultFileToText,
+} from './vaultFile';
+import { readVault, vaultFileExists, writeVault } from './vaultStorage';
 
 let key: CryptoKey | null = null;
 let content: VaultContent | null = null;

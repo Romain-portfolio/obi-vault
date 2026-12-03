@@ -1,11 +1,12 @@
 import {
-    rename,
+    BaseDirectory,
+    exists,
     mkdir,
     readTextFile,
+    rename,
     writeTextFile,
-    exists,
-    BaseDirectory,
 } from '@tauri-apps/plugin-fs';
+
 import { AppError } from '../errors/errors';
 
 const FILE_NAME = 'obi.vault';

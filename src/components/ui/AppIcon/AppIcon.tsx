@@ -1,18 +1,18 @@
 import {
-    Trash2,
-    Pencil,
-    Plus,
+    Check,
+    ClipboardCheck,
     Copy,
     CopyPlus,
-    ClipboardCheck,
     Eye,
     EyeOff,
-    X,
-    Check,
     LockKeyhole,
     LockKeyholeOpen,
     type LucideIcon,
     type LucideProps,
+    Pencil,
+    Plus,
+    Trash2,
+    X,
 } from 'lucide-react';
 
 const icons = {

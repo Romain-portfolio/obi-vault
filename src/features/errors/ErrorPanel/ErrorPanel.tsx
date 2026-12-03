@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 
-import { useErrorStore } from '../errorStore';
 import IconButton from '../../../components/ui/Buttons/IconButton/IconButton';
+import { useErrorStore } from '../errorStore';
 
 import styles from './ErrorPanel.module.css';
 

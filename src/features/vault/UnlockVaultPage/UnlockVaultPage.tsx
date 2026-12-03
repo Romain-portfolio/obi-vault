@@ -1,13 +1,14 @@
-import { useState, type AnimationEvent } from 'react';
+import { type AnimationEvent, useState } from 'react';
 
-import UnlockVaultForm from '../UnlockVaultForm/UnlockVaultForm';
-import { type VaultPageStatus } from '../types';
-import { unlockVault } from '../api';
-import { AppError } from '../../errors/errors';
+import clsx from 'clsx';
+
 import { reportError } from '../../errors/errorStore';
+import { AppError } from '../../errors/errors';
+import UnlockVaultForm from '../UnlockVaultForm/UnlockVaultForm';
+import { unlockVault } from '../api';
+import { type VaultPageStatus } from '../types';
 
 import styles from './UnlockVaultPage.module.css';
-import clsx from 'clsx';
 
 export type UnlockVaultPageProps = { onUnlock: () => void };
 

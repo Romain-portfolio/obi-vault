@@ -1,5 +1,5 @@
-import { vaultFileExists } from './vaultStorage';
 import * as session from './vaultSession';
+import { vaultFileExists } from './vaultStorage';
 
 export async function unlockVault(password: string) {
     return session.unlockVault(password);

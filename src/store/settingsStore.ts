@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { DEFAULT_SETTINGS, type AppSettings } from '../config/default';
+
+import { type AppSettings, DEFAULT_SETTINGS } from '../config/default';
 import { type ThemeName } from '../config/theme';
 import { type AppBackgroundColor } from '../config/theme';
 

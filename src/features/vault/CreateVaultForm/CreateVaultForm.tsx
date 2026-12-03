@@ -1,10 +1,11 @@
-import { type ChangeEvent, useState, useRef, type SubmitEvent, useEffect, useId } from 'react';
+import { type ChangeEvent, type SubmitEvent, useEffect, useId, useRef, useState } from 'react';
+
 import clsx from 'clsx';
 
-import { type VaultPageStatus } from '../types';
+import AppIcon from '../../../components/ui/AppIcon/AppIcon';
 import AppButton from '../../../components/ui/Buttons/AppButton/AppButton';
 import AppPasswordInput from '../../../components/ui/Inputs/AppPasswordInput/AppPasswordInput';
-import AppIcon from '../../../components/ui/AppIcon/AppIcon';
+import { type VaultPageStatus } from '../types';
 
 import styles from './CreateVaultForm.module.css';
 

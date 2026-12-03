@@ -1,4 +1,4 @@
-import { type ThemeName, type AppBackgroundColor } from './theme';
+import { type AppBackgroundColor, type ThemeName } from './theme';
 
 export type AppSettings = {
     /** millisecondes */

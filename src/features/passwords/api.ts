@@ -1,6 +1,6 @@
-import { type LoginEntry, type NewLoginEntry, type LoginEntryWithPassword } from './types';
-import { getVaultContent, updateVault } from '../vault/vaultSession';
 import { AppError } from '../errors/errors';
+import { getVaultContent, updateVault } from '../vault/vaultSession';
+import { type LoginEntry, type LoginEntryWithPassword, type NewLoginEntry } from './types';
 
 function removePasswordFromEntry(entry: LoginEntryWithPassword): LoginEntry {
     const { password: _password, ...newEntry } = entry;

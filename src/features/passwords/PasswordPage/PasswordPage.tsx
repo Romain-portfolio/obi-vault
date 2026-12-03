@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 
-import PasswordForm from '../PasswordForm/PasswordForm';
-import PasswordTable from '../PasswordTable/PasswordTable';
 import AppModal from '../../../components/ui/AppModal/AppModal';
 import AppButton from '../../../components/ui/Buttons/AppButton/AppButton';
-import { type NewLoginEntry, type LoginEntry } from '../types';
+import { reportError } from '../../errors/errorStore';
+import PasswordForm from '../PasswordForm/PasswordForm';
+import PasswordTable from '../PasswordTable/PasswordTable';
 import {
-    listLoginEntries,
     addLoginEntry,
     deleteLoginEntry,
     duplicateLoginEntry,
+    listLoginEntries,
     modifyLoginEntry,
 } from '../api';
-import { reportError } from '../../errors/errorStore';
+import { type LoginEntry, type NewLoginEntry } from '../types';
 
 import styles from './PasswordPage.module.css';
 

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+
 import clsx from 'clsx';
 
 import { type AppBackgroundColor } from '../../../config/theme';
