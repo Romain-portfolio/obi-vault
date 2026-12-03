@@ -41,6 +41,7 @@ export async function createVault(password: string) {
 }
 
 export async function unlockVault(password: string) {
+    if (!password) throw new AppError('WRONG_PASSWORD');
     const textFile = await readVault();
     const file = textToVaultFile(textFile);
     const newSalt = base64ToBytes(file.kdf.salt);

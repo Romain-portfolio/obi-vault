@@ -48,7 +48,7 @@ export default function UnlockVaultForm({ onSubmit, status }: UnlockVaultFormPro
                 label="Déverrouiller"
                 variant="primary"
                 className={styles.lockButton}
-                disabled={status !== 'idle'}
+                disabled={status !== 'idle' || password.length === 0}
             />
         </form>
     );
