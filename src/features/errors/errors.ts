@@ -8,6 +8,7 @@ const APP_ERROR_CODES = [
     'VAULT_LOCKED',
     'IO_ERROR',
     'UNKNOWN',
+    'VAULT_ALREADY_EXISTS',
 ] as const;
 
 export type AppErrorCode = (typeof APP_ERROR_CODES)[number];

@@ -44,15 +44,15 @@
     margin-bottom: 15px;
 }
 
-.lockButton {
+.createButton {
     position: relative;
 }
 
-.success .lockButton {
+.success .createButton {
     color: var(--active-color);
 }
 
-.lockButton::after {
+.createButton::after {
     content: '';
     position: absolute;
     inset: -1px;
@@ -62,7 +62,7 @@
     pointer-events: none;
 }
 
-.success .lockButton::after {
+.success .createButton::after {
     animation: unlock-ring 500ms ease-out;
 }
 
