@@ -1,6 +1,8 @@
 import type { CSSProperties, ReactNode, TableHTMLAttributes } from 'react';
-import styles from './AppTable.module.css';
+
 import clsx from 'clsx';
+
+import styles from './AppTable.module.css';
 
 export type AppTableColumn<TItem> = {
     key: string;

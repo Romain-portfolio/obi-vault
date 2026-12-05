@@ -1,11 +1,14 @@
-import { type FormHTMLAttributes, type ChangeEvent, type SubmitEvent, useState } from 'react';
-import AppInput from '../../../components/ui/Inputs/AppInput/AppInput';
-import AppTextarea from '../../../components/ui/Inputs/AppTextarea/AppTextarea';
-import AppPasswordInput from '../../../components/ui/Inputs/AppPasswordInput/AppPasswordInput';
-import AppButton from '../../../components/ui/Buttons/AppButton/AppButton';
-import { type NewLoginEntry } from '../types';
-import styles from './PasswordForm.module.css';
+import { type ChangeEvent, type FormHTMLAttributes, type SubmitEvent, useState } from 'react';
+
 import clsx from 'clsx';
+
+import AppButton from '../../../components/ui/Buttons/AppButton/AppButton';
+import AppInput from '../../../components/ui/Inputs/AppInput/AppInput';
+import AppPasswordInput from '../../../components/ui/Inputs/AppPasswordInput/AppPasswordInput';
+import AppTextarea from '../../../components/ui/Inputs/AppTextarea/AppTextarea';
+import { type NewLoginEntry } from '../types';
+
+import styles from './PasswordForm.module.css';
 
 export type PasswordFormProps = {
     onSubmitEntry: (entry: NewLoginEntry) => Promise<void>;

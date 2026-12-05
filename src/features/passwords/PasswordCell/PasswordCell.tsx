@@ -1,10 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
+
 import clsx from 'clsx';
-import { getPassword } from '../api';
+
 import IconButton from '../../../components/ui/Buttons/IconButton/IconButton';
 import { useClipboardStore } from '../../../store/clipboardStore';
 import { useSettingsStore } from '../../../store/settingsStore';
 import { reportError } from '../../errors/errorStore';
+import { getPassword } from '../api';
 
 import styles from './PasswordCell.module.css';
 

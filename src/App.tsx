@@ -1,18 +1,18 @@
-import { useState, useEffect, type ReactNode } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 
-import WireframeBackground from './components/layout/WireframeBackground/WireframeBackground';
-import { type AppBackgroundColor, type ThemeName } from './config/theme';
-import PasswordPage from './features/passwords/PasswordPage/PasswordPage';
-import AppButton from './components/ui/Buttons/AppButton/AppButton';
-import { useSettingsStore } from './store/settingsStore';
-import AppInput from './components/ui/Inputs/AppInput/AppInput';
-import UnlockVaultPage from './features/vault/UnlockVaultPage/UnlockVaultPage';
 import TransitionPanel from './components/layout/TransitionPanel/TransitionPanel';
-import CreateVaultPage from './features/vault/CreateVaultPage/CreateVaultPage';
-import { isVaultCreated, lockVault } from './features/vault/api';
+import WireframeBackground from './components/layout/WireframeBackground/WireframeBackground';
+import AppButton from './components/ui/Buttons/AppButton/AppButton';
+import AppInput from './components/ui/Inputs/AppInput/AppInput';
+import { type AppBackgroundColor, type ThemeName } from './config/theme';
 import ErrorPanel from './features/errors/ErrorPanel/ErrorPanel';
 import { reportError } from './features/errors/errorStore';
+import PasswordPage from './features/passwords/PasswordPage/PasswordPage';
+import CreateVaultPage from './features/vault/CreateVaultPage/CreateVaultPage';
+import UnlockVaultPage from './features/vault/UnlockVaultPage/UnlockVaultPage';
+import { isVaultCreated, lockVault } from './features/vault/api';
 import { useClipboardStore } from './store/clipboardStore';
+import { useSettingsStore } from './store/settingsStore';
 
 type PageName = 'create' | 'unlock' | 'password' | 'checkingVault' | 'checkFailed';
 
@@ -76,11 +76,8 @@ function App() {
             );
         }
     };
-    const handleCreate = () => {
-        setCurrentPage('password');
-    };
     const shownComponent: Record<PageName, ReactNode> = {
-        create: <CreateVaultPage onCreate={handleCreate} />,
+        create: <CreateVaultPage onCreate={handleUnlock} />,
         unlock: <UnlockVaultPage onUnlock={handleUnlock} />,
         password: <PasswordPage />,
         checkingVault: null,

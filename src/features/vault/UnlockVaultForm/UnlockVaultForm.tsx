@@ -1,11 +1,12 @@
-import { type ChangeEvent, useState, useRef, type SubmitEvent, useEffect } from 'react';
+import { type ChangeEvent, type SubmitEvent, useEffect, useRef, useState } from 'react';
+
+import clsx from 'clsx';
 
 import IconButton from '../../../components/ui/Buttons/IconButton/IconButton';
 import AppPasswordInput from '../../../components/ui/Inputs/AppPasswordInput/AppPasswordInput';
+import { type VaultPageStatus } from '../types';
 
 import styles from './UnlockVaultForm.module.css';
-import clsx from 'clsx';
-import { type VaultPageStatus } from '../types';
 
 export type UnlockVaultFormProps = {
     onSubmit: (password: string) => void;
@@ -47,7 +48,7 @@ export default function UnlockVaultForm({ onSubmit, status }: UnlockVaultFormPro
                 label="Déverrouiller"
                 variant="primary"
                 className={styles.lockButton}
-                disabled={status !== 'idle'}
+                disabled={status !== 'idle' || password.length === 0}
             />
         </form>
     );

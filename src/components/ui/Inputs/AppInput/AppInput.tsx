@@ -1,5 +1,7 @@
 import { type ComponentProps } from 'react';
+
 import clsx from 'clsx';
+
 import styles from './AppInput.module.css';
 
 export type AppInputProps = {

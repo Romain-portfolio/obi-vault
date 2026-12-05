@@ -1,18 +1,18 @@
 import { useEffect, useState } from 'react';
 
-import PasswordForm from '../PasswordForm/PasswordForm';
-import PasswordTable from '../PasswordTable/PasswordTable';
 import AppModal from '../../../components/ui/AppModal/AppModal';
 import AppButton from '../../../components/ui/Buttons/AppButton/AppButton';
-import { type NewLoginEntry, type LoginEntry } from '../types';
+import { reportError } from '../../errors/errorStore';
+import PasswordForm from '../PasswordForm/PasswordForm';
+import PasswordTable from '../PasswordTable/PasswordTable';
 import {
-    listLoginEntries,
     addLoginEntry,
     deleteLoginEntry,
     duplicateLoginEntry,
+    listLoginEntries,
     modifyLoginEntry,
 } from '../api';
-import { reportError } from '../../errors/errorStore';
+import { type LoginEntry, type NewLoginEntry } from '../types';
 
 import styles from './PasswordPage.module.css';
 
@@ -24,10 +24,14 @@ export default function PasswordPage() {
         setModal(false);
     };
 
+    const refreshLoginEntries = async () => {
+        setLoginEntries(await listLoginEntries());
+    };
+
     useEffect(() => {
         const loadLoginEntries = async () => {
             try {
-                setLoginEntries(await listLoginEntries());
+                await refreshLoginEntries();
             } catch (error) {
                 reportError(
                     error,
@@ -40,8 +44,8 @@ export default function PasswordPage() {
 
     const handleAdd = async (loginEntry: NewLoginEntry) => {
         try {
-            const newLoginEntry = await addLoginEntry(loginEntry);
-            setLoginEntries((prev) => [newLoginEntry, ...prev]);
+            await addLoginEntry(loginEntry);
+            await refreshLoginEntries();
             closeModal();
         } catch (error) {
             reportError(error, "Impossible d'ajouter le mot de passe. Réessayez.");
@@ -51,16 +55,8 @@ export default function PasswordPage() {
 
     const handleModify = async (newLoginEntry: NewLoginEntry, loginEntryToModifyId: string) => {
         try {
-            const modifiedLoginEntry = await modifyLoginEntry(loginEntryToModifyId, newLoginEntry);
-            setLoginEntries((prev) => {
-                const entryIndex = prev.findIndex(
-                    (loginEntry) => loginEntryToModifyId === loginEntry.id,
-                );
-                if (entryIndex === -1) return prev;
-                const newLoginEntries = [...prev];
-                newLoginEntries.splice(entryIndex, 1, modifiedLoginEntry);
-                return newLoginEntries;
-            });
+            await modifyLoginEntry(loginEntryToModifyId, newLoginEntry);
+            await refreshLoginEntries();
         } catch (error) {
             reportError(error, 'Impossible de modifier le mot de passe. Réessayez.');
             throw error;
@@ -70,9 +66,7 @@ export default function PasswordPage() {
     const handleDelete = async (loginEntryId: string) => {
         try {
             await deleteLoginEntry(loginEntryId);
-            setLoginEntries((prev) => {
-                return prev.filter((loginEntry) => loginEntry.id !== loginEntryId);
-            });
+            await refreshLoginEntries();
         } catch (error) {
             reportError(error, 'Impossible de supprimer le mot de passe. Réessayez.');
         }
@@ -80,16 +74,8 @@ export default function PasswordPage() {
 
     const handleDuplicate = async (loginEntryToDupId: string) => {
         try {
-            const duplicatedLoginEntry = await duplicateLoginEntry(loginEntryToDupId);
-            setLoginEntries((prev) => {
-                const newLoginEntries = [...prev];
-                const originalIndex = prev.findIndex(
-                    (loginEntry) => loginEntryToDupId === loginEntry.id,
-                );
-                const insertIndex = originalIndex === -1 ? prev.length : originalIndex + 1;
-                newLoginEntries.splice(insertIndex, 0, duplicatedLoginEntry);
-                return newLoginEntries;
-            });
+            await duplicateLoginEntry(loginEntryToDupId);
+            await refreshLoginEntries();
         } catch (error) {
             reportError(error, 'Impossible de dupliquer le mot de passe. Réessayez.');
         }

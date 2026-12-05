@@ -1,5 +1,7 @@
 import { type ComponentProps } from 'react';
+
 import clsx from 'clsx';
+
 import styles from './AppButton.module.css';
 
 export type AppButtonProps = {

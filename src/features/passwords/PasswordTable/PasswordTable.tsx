@@ -1,16 +1,17 @@
 import { useState } from 'react';
+
 import clsx from 'clsx';
 
-import AppTable, { type AppTableColumn } from '../../../components/ui/AppTable/AppTable';
 import AppModal from '../../../components/ui/AppModal/AppModal';
-import PasswordForm from '../PasswordForm/PasswordForm';
+import AppTable, { type AppTableColumn } from '../../../components/ui/AppTable/AppTable';
 import IconButton from '../../../components/ui/Buttons/IconButton/IconButton';
-import PasswordCell from '../PasswordCell/PasswordCell';
-import { type NewLoginEntry, type LoginEntryWithPassword, type LoginEntry } from '../types';
 import { reportError } from '../../errors/errorStore';
+import PasswordCell from '../PasswordCell/PasswordCell';
+import PasswordForm from '../PasswordForm/PasswordForm';
+import { getPassword } from '../api';
+import { type LoginEntry, type LoginEntryWithPassword, type NewLoginEntry } from '../types';
 
 import styles from './PasswordTable.module.css';
-import { getPassword } from '../api';
 
 export type PasswordTableProps = {
     loginEntries: LoginEntry[];
