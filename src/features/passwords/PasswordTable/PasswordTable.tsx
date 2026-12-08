@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import clsx from 'clsx';
 
+import AppConfirm from '../../../components/ui/AppConfirm/AppConfirm';
 import AppModal from '../../../components/ui/AppModal/AppModal';
 import AppTable, { type AppTableColumn } from '../../../components/ui/AppTable/AppTable';
 import IconButton from '../../../components/ui/Buttons/IconButton/IconButton';
@@ -31,21 +32,33 @@ export default function PasswordTable({
     const [loginEntryToModify, setLoginEntryToModify] = useState<
         LoginEntryWithPassword | undefined
     >(undefined);
+    const [loginEntryToDelete, setLoginEntryToDelete] = useState<LoginEntry | undefined>(undefined);
     const hasNotes = loginEntries.some((loginEntry) => loginEntry.note.trim() !== '');
+    const confirmIsOpen = !!loginEntryToDelete;
 
     const getKey = (passwordEntry: LoginEntry) => {
         return passwordEntry.id;
     };
 
-    const closeModal = () => {
+    const closeDeleteModal = () => {
+        setLoginEntryToDelete(undefined);
+    };
+
+    const closeModifyModal = () => {
         setLoginEntryToModify(undefined);
+    };
+
+    const handleDeleteConfirm = () => {
+        if (!loginEntryToDelete) return;
+        onDelete(loginEntryToDelete.id);
+        closeDeleteModal();
     };
 
     const handleModify = async (newLoginEntry: NewLoginEntry) => {
         if (loginEntryToModify) {
             await onModify(newLoginEntry, loginEntryToModify.id);
         }
-        closeModal();
+        closeModifyModal();
     };
 
     const handleModifyClick = async (loginEntry: LoginEntry) => {
@@ -120,7 +133,7 @@ export default function PasswordTable({
                     size="sm"
                     tone="danger"
                     onClick={() => {
-                        onDelete(loginEntry.id);
+                        setLoginEntryToDelete(loginEntry);
                     }}
                 />
             </div>
@@ -142,11 +155,7 @@ export default function PasswordTable({
                 getKey={getKey}
                 emptyListMessage="Pas de mots de passe à afficher"
             />
-            <AppModal
-                isOpen={!!loginEntryToModify}
-                onClose={closeModal}
-                className={styles.passwordTableModal}
-            >
+            <AppModal isOpen={!!loginEntryToModify} onClose={closeModifyModal}>
                 <h2>Modifier le mot de passe</h2>
                 {loginEntryToModify && (
                     <PasswordForm
@@ -161,6 +170,19 @@ export default function PasswordTable({
                     />
                 )}
             </AppModal>
+            <AppConfirm
+                title="Supprimer le mot de passe"
+                message={
+                    loginEntryToDelete
+                        ? `Supprimer « ${loginEntryToDelete.name} » ? Cette action est définitive.`
+                        : ''
+                }
+                confirmLabel="Supprimer"
+                confirmTone="danger"
+                isOpen={confirmIsOpen}
+                onConfirm={handleDeleteConfirm}
+                onCancel={closeDeleteModal}
+            />
         </div>
     );
 }

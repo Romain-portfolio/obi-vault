@@ -8,6 +8,7 @@ import { type AppBackgroundColor, type ThemeName } from './config/theme';
 import ErrorPanel from './features/errors/ErrorPanel/ErrorPanel';
 import { reportError } from './features/errors/errorStore';
 import PasswordPage from './features/passwords/PasswordPage/PasswordPage';
+import CheckVaultFailedPage from './features/vault/CheckVaultFailedPage/CheckVaultFailedPage';
 import CreateVaultPage from './features/vault/CreateVaultPage/CreateVaultPage';
 import UnlockVaultPage from './features/vault/UnlockVaultPage/UnlockVaultPage';
 import { isVaultCreated, lockVault } from './features/vault/api';
@@ -79,16 +80,15 @@ function App() {
     const shownComponent: Record<PageName, ReactNode> = {
         create: <CreateVaultPage onCreate={handleUnlock} />,
         unlock: <UnlockVaultPage onUnlock={handleUnlock} />,
-        password: <PasswordPage />,
+        password: <PasswordPage onLock={handleLock} />,
         checkingVault: null,
-        checkFailed: <div>fail</div>, //a faire: créé page d'erreur
+        checkFailed: <CheckVaultFailedPage />,
     };
 
     return (
         <div>
             <div style={{ position: 'absolute', zIndex: 10, opacity: showSettings ? 1 : 0 }}>
                 <AppButton onClick={() => setShowSettings(!showSettings)}>cacher</AppButton>
-                <AppButton onClick={handleLock}>lock</AppButton>
                 <AppButton onClick={() => resetSettings()}>reset</AppButton>
                 <AppInput
                     type="number"
@@ -137,15 +137,6 @@ function App() {
                     <option value="dark">dark</option>
                     <option value="light">light</option>
                 </select>
-                <AppButton
-                    onClick={() => {
-                        setTimeout(() => {
-                            reportError(new Error('test'), 'Message de test.');
-                        }, 5000);
-                    }}
-                >
-                    Erreur
-                </AppButton>
             </div>
             <WireframeBackground variant={backgroundColor} />
             <main className="appMain">

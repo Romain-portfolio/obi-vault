@@ -1,0 +1,17 @@
+.checkVaultFailedPage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 380px;
+    padding: 40px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.checkVaultFailedPage > h1 {
+    margin-bottom: 30px;
+}
+
+.checkVaultFailedPage > p {
+    margin-bottom: 15px;
+}

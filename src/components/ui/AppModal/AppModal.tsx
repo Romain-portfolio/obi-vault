@@ -8,12 +8,19 @@ import styles from './AppModal.module.css';
 
 export type AppModalProps = {
     children: ReactNode;
+    showCloseButton?: boolean;
     isOpen: boolean;
     onClose: () => void;
     className?: string;
 };
 
-export default function AppModal({ children, isOpen, onClose, className }: AppModalProps) {
+export default function AppModal({
+    children,
+    showCloseButton = true,
+    isOpen,
+    onClose,
+    className,
+}: AppModalProps) {
     const modalRef = useRef<HTMLDialogElement>(null);
 
     useEffect(() => {
@@ -60,13 +67,15 @@ export default function AppModal({ children, isOpen, onClose, className }: AppMo
         >
             <div className={styles.modalContent}>
                 {children}
-                <IconButton
-                    className={styles.modalCloseButton}
-                    size="sm"
-                    label="Fermer"
-                    onClick={onClose}
-                    icon="cross"
-                />
+                {showCloseButton && (
+                    <IconButton
+                        className={styles.modalCloseButton}
+                        size="sm"
+                        label="Fermer"
+                        onClick={onClose}
+                        icon="cross"
+                    />
+                )}
             </div>
         </dialog>
     );
