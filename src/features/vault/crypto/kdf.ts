@@ -6,7 +6,7 @@ export type Argon2Settings = {
     memorySize: number;
 };
 
-const KEY_LENGTH = 32;
+export const KEY_LENGTH = 32;
 export const SALT_LENGTH = 16;
 export const DEFAULT_ARGON2_SETTINGS: Argon2Settings = {
     parallelism: 1,
