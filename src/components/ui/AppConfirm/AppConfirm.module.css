@@ -1,0 +1,21 @@
+.confirmCard {
+    max-width: 440px;
+}
+
+.confirmCard h2 {
+    margin: 0 0 8px;
+}
+
+.appConfirmMessage {
+    margin: 0 0 24px;
+    color: var(--inactive-color);
+}
+
+.appConfirmButtonWrapper {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.appConfirmButtonWrapper > button:not(:last-child) {
+    margin-right: 15px;
+}

@@ -20,9 +20,13 @@
 }
 
 .modalContent {
+    position: relative;
     max-width: 90vw;
     max-height: 90vh;
     overflow: auto;
+    padding: 24px 28px;
+    background-color: var(--card-background);
+    box-shadow: 0 16px 40px rgb(0 0 0 / 0.45);
 }
 
 .modalCloseButton {
