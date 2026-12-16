@@ -87,57 +87,59 @@ function App() {
 
     return (
         <div>
-            <div style={{ position: 'absolute', zIndex: 10, opacity: showSettings ? 1 : 0 }}>
-                <AppButton onClick={() => setShowSettings(!showSettings)}>cacher</AppButton>
-                <AppButton onClick={() => resetSettings()}>reset</AppButton>
-                <AppInput
-                    type="number"
-                    value={clearClipboardDelay}
-                    onChange={(e) => setClearClipboardDelay(Number(e.target.value))}
-                />
-                <AppInput
-                    type="number"
-                    value={passwordAutoHideDelay}
-                    onChange={(e) => setPasswordAutoHideDelay(Number(e.target.value))}
-                />
-                <select
-                    value={backgroundColor}
-                    onChange={(e) => {
-                        setBackgroundColor(e.currentTarget.value as AppBackgroundColor);
-                    }}
-                >
-                    <option value="red">red</option>
-                    <option value="orange">orange</option>
-                    <option value="amber">amber</option>
-                    <option value="yellow">yellow</option>
-                    <option value="lime">lime</option>
-                    <option value="green">green</option>
-                    <option value="emerald">emerald</option>
-                    <option value="teal">teal</option>
-                    <option value="cyan">cyan</option>
-                    <option value="sky">sky</option>
-                    <option value="blue">blue</option>
-                    <option value="indigo">indigo</option>
-                    <option value="purple">purple</option>
-                    <option value="fuchsia">fuchsia</option>
-                    <option value="pink">pink</option>
-                    <option value="rose">rose</option>
-                    <option value="slate">slate</option>
-                    <option value="gray">gray</option>
-                    <option value="zinc">zinc</option>
-                    <option value="neutral">neutral</option>
-                    <option value="stone">stone</option>
-                </select>
-                <select
-                    value={theme}
-                    onChange={(e) => {
-                        setTheme(e.currentTarget.value as ThemeName);
-                    }}
-                >
-                    <option value="dark">dark</option>
-                    <option value="light">light</option>
-                </select>
-            </div>
+            {import.meta.env.DEV && (
+                <div style={{ position: 'absolute', zIndex: 10, opacity: showSettings ? 1 : 0 }}>
+                    <AppButton onClick={() => setShowSettings(!showSettings)}>cacher</AppButton>
+                    <AppButton onClick={() => resetSettings()}>reset</AppButton>
+                    <AppInput
+                        type="number"
+                        value={clearClipboardDelay}
+                        onChange={(e) => setClearClipboardDelay(Number(e.target.value))}
+                    />
+                    <AppInput
+                        type="number"
+                        value={passwordAutoHideDelay}
+                        onChange={(e) => setPasswordAutoHideDelay(Number(e.target.value))}
+                    />
+                    <select
+                        value={backgroundColor}
+                        onChange={(e) => {
+                            setBackgroundColor(e.currentTarget.value as AppBackgroundColor);
+                        }}
+                    >
+                        <option value="red">red</option>
+                        <option value="orange">orange</option>
+                        <option value="amber">amber</option>
+                        <option value="yellow">yellow</option>
+                        <option value="lime">lime</option>
+                        <option value="green">green</option>
+                        <option value="emerald">emerald</option>
+                        <option value="teal">teal</option>
+                        <option value="cyan">cyan</option>
+                        <option value="sky">sky</option>
+                        <option value="blue">blue</option>
+                        <option value="indigo">indigo</option>
+                        <option value="purple">purple</option>
+                        <option value="fuchsia">fuchsia</option>
+                        <option value="pink">pink</option>
+                        <option value="rose">rose</option>
+                        <option value="slate">slate</option>
+                        <option value="gray">gray</option>
+                        <option value="zinc">zinc</option>
+                        <option value="neutral">neutral</option>
+                        <option value="stone">stone</option>
+                    </select>
+                    <select
+                        value={theme}
+                        onChange={(e) => {
+                            setTheme(e.currentTarget.value as ThemeName);
+                        }}
+                    >
+                        <option value="dark">dark</option>
+                        <option value="light">light</option>
+                    </select>
+                </div>
+            )}
             <WireframeBackground variant={backgroundColor} />
             <main className="appMain">
                 <TransitionPanel contentKey={currentPage}>
