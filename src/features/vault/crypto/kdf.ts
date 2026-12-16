@@ -11,7 +11,7 @@ export const SALT_LENGTH = 16;
 export const DEFAULT_ARGON2_SETTINGS: Argon2Settings = {
     parallelism: 1,
     iterations: 3,
-    memorySize: 65536, // en kibioctets soit 64 Mio
+    memorySize: 65536, // in kibioctets which make 64 Mio
 };
 export const ARGON2_MAX_VALUES = {
     parallelism: 100,
