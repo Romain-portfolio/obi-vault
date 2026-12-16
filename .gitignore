@@ -32,3 +32,6 @@ playground.ts
 .env
 .env.*
 !.env.example
+
+# Vitest reports and artifacts
+.vitest/
