@@ -80,10 +80,10 @@ export default function WireframeBackground({
     // Settings are read on every frame through this ref: changing speed,
     // opacity, line width or frame rate applies without restarting the animation.
     // The color is not here: it comes from the CSS (see the module file).
-    const config = useRef<AnimatedConfig | null>(null);
-    config.current = { speed, linkDistance, lineWidth, opacity, parallax, maxFps };
+    const configRef = useRef<AnimatedConfig | null>(null);
 
     useEffect(() => {
+        configRef.current = { speed, linkDistance, lineWidth, opacity, parallax, maxFps };
         const element = canvasRef.current;
         const context = element?.getContext('2d');
         if (!element || !context) return;
@@ -91,7 +91,7 @@ export default function WireframeBackground({
         // Non-nullable constants, usable inside the inner functions
         const canvas: HTMLCanvasElement = element;
         const ctx: CanvasRenderingContext2D = context;
-        const getConfig = () => config.current as AnimatedConfig;
+        const getConfig = () => configRef.current as AnimatedConfig;
         const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const random = (min: number, max: number) => min + Math.random() * (max - min);
 
@@ -336,7 +336,17 @@ export default function WireframeBackground({
             window.removeEventListener('pointerout', handlePointerOut);
         };
         // These settings change the network layout: points are recreated
-    }, [density, spacing, maxPixelRatio]);
+    }, [
+        density,
+        spacing,
+        maxPixelRatio,
+        speed,
+        linkDistance,
+        lineWidth,
+        opacity,
+        parallax,
+        maxFps,
+    ]);
 
     return (
         <canvas

@@ -19,8 +19,8 @@ export default function UnlockVaultForm({ onSubmit, status }: UnlockVaultFormPro
 
     useEffect(() => {
         if (status === 'idle') {
-            setPassword('');
             inputRef.current?.focus();
+            inputRef.current?.select();
         }
     }, [status]);
 
